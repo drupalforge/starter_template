@@ -29,13 +29,13 @@ read_choice() {
   done
 }
 
-if [ ! -t 0 ]; then
-  echo 'An interactive terminal is required to initialize this dev container.' >&2
-  exit 1
-fi
-
 PROJECT=${PROJECT:-}
-read_choice 'Customize initialization settings?' n
+# Ask only when someone is at a terminal. Without one (a tool that sets up the container on
+# its own, or a hook run in the background), use the environment's settings and the defaults.
+REPLY=no
+if [ -t 0 ]; then
+  read_choice 'Customize initialization settings?' n
+fi
 if [ "$REPLY" = yes ]; then
   debug_default=n
   if [ -n "${DEBUG_SCRIPT:-}" ]; then
